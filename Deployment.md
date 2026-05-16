@@ -10,48 +10,38 @@ Le projet est concu pour tourner via Docker Compose avec :
 - un conteneur backend FastAPI
 - une base SQLite stockee sur volume
 
-## Images publiees
+## Compose actuel
 
-Le workflow GitHub Actions publie automatiquement des images Docker sur GHCR a chaque push sur `main` :
+Le fichier [`docker-compose.yml`](../docker-compose.yml) construit les images localement :
 
-- `ghcr.io/<owner>/appcook-api:latest`
-- `ghcr.io/<owner>/appcook-frontend:latest`
+- `api` construit depuis `./backend`
+- `frontend` construit depuis `./frontend`
+- le frontend expose `8082:80`
+- l'API utilise `APPCOOK_DB_FILE=/data/recettes.db`
+- la base est montee depuis `/volume1/docker/appcook/data:/data`
 
-Le fichier [`docker-compose.yml`](../docker-compose.yml) est deja structure pour consommer ces images.
+Commande de deploiement :
 
-## HTTPS
+```bash
+docker compose up --build -d
+```
 
-Le frontend gere trois modes :
+## Reseau
 
-- `APPCOOK_HTTPS_MODE=off`
-- `APPCOOK_HTTPS_MODE=auto`
-- `APPCOOK_HTTPS_MODE=redirect`
+Le conteneur frontend nginx :
 
-Le mode `redirect` est celui a privilegier en production si les certificats sont disponibles.
+- sert le build React depuis `/usr/share/nginx/html`
+- applique le fallback SPA vers `index.html`
+- proxyfie `/api/` vers `http://api:8000/api/`
 
-Certificats attendus par defaut :
+Il n'y a pas de configuration HTTPS dans le code actuel. Si HTTPS est necessaire en production, il doit etre gere par un reverse proxy externe ou par une future evolution de la configuration nginx/compose.
 
-- `deploy/certs/fullchain.pem`
-- `deploy/certs/privkey.pem`
+## Publication d'images
 
-## Variables d'environnement importantes
+Le depot actuel ne contient pas de workflow GitHub Actions pour publier des images sur GHCR. Les scripts `.bat` a la racine servent de raccourcis locaux pour lancer, relancer, pousser ou seeder selon l'environnement de travail.
 
-- `APPCOOK_ADMIN_TOKEN`
-- `APPCOOK_ALLOWED_ORIGINS`
-- `APPCOOK_HTTPS_MODE`
-- `APPCOOK_HTTP_PORT`
-- `APPCOOK_HTTPS_PORT`
-- `APPCOOK_HTTPS_REDIRECT_PORT`
-- `APPCOOK_TLS_CERT_DIR`
-- `IMAGE_NAMESPACE`
-- `IMAGE_TAG`
-
-## Deploiement automatique
-
-Le workflow [`deploy.yml`](../.github/workflows/deploy.yml) permet un redeploiement automatique apres publication des images ou via lancement manuel.
-
-## Reference complete
-
-Pour le detail exact des variables, secrets GitHub Actions et commandes :
+## Reference
 
 - [README principal](../README.md)
+- [docker-compose.yml](../docker-compose.yml)
+- [frontend/nginx.conf](../frontend/nginx.conf)

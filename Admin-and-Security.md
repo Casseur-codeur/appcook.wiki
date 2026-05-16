@@ -1,29 +1,42 @@
-# Admin et securite
+# Admin et exploitation
 
-## Protection de l'espace admin
+## Espace admin
 
-L'acces admin repose sur un token.
+L'interface admin est disponible sous `/admin`.
 
-- Si `APPCOOK_ADMIN_TOKEN` est defini, cette valeur est utilisee
-- Sinon, le backend genere automatiquement un token fort au premier demarrage
+Fonctions presentes :
 
-## Emplacement du token genere
+- gestion des recettes
+- creation et edition complete d'une recette
+- catalogue ingredients
+- fusion d'ingredients
+- bundles de courses
+- import/export JSON
 
-- Local : `backend/data/admin_token.txt`
-- Docker / production : fichier stocke a cote de la base dans le volume de donnees
+## Securite actuelle
+
+Le code actuel ne met pas de protection par token sur les routes admin ou API. Le backend autorise les origines CORS avec `allow_origins=["*"]`.
+
+En pratique, l'application doit donc etre consideree comme une application de reseau prive tant qu'une couche d'authentification ou un reverse proxy protege n'a pas ete ajoute.
 
 ## Recommandations
 
-- Definir explicitement `APPCOOK_ADMIN_TOKEN` en production si l'infrastructure l'exige
-- Limiter `APPCOOK_ALLOWED_ORIGINS` quand l'API est exposee cross-origin
-- Preferer `APPCOOK_HTTPS_MODE=redirect` avec des certificats valides
+- Ne pas exposer directement AppCook sur Internet sans protection externe
+- Utiliser Tailscale, VPN, reverse proxy authentifie ou filtrage reseau si acces distant
+- Restreindre CORS dans `backend/main.py` avant une exposition publique
+- Ajouter une authentification applicative si l'admin doit etre accessible hors reseau prive
 
-## GHCR prive
+## Donnees
 
-Si les images publiees sur GHCR sont privees, un `docker login ghcr.io` doit etre effectue sur le serveur avant le premier `docker compose pull`.
+La base SQLite est le point critique a sauvegarder :
 
-## Reference complete
+- local : `backend/data/recettes.db`
+- Docker : chemin cible de `APPCOOK_DB_FILE`, actuellement `/data/recettes.db`
 
-Pour la liste detaillee des variables et secrets de deploiement :
+Le volume Docker configure dans `docker-compose.yml` pointe vers `/volume1/docker/appcook/data`.
 
-- [README principal](../README.md)
+## Reference
+
+- [backend/main.py](../backend/main.py)
+- [backend/db.py](../backend/db.py)
+- [docker-compose.yml](../docker-compose.yml)

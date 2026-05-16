@@ -11,7 +11,7 @@ Ce wiki sert de point d'entree rapide pour comprendre le projet, le lancer, le d
 - [Architecture](Architecture.md)
 - [API backend](API.md)
 - [Modele de donnees](Data-Model.md)
-- [Admin et securite](Admin-and-Security.md)
+- [Admin et exploitation](Admin-and-Security.md)
 
 ## A quoi sert ce wiki
 
@@ -32,12 +32,29 @@ Quand un sujet demande plus de detail, ces documents restent la reference princi
 
 ## Resume du projet
 
-AppCook est une application mobile-first de gestion de recettes et de listes de courses.
+AppCook est le nom du projet technique. L'application servie cote navigateur est une PWA mobile-first affichee sous le titre **Oh non j'ai faim** dans `frontend/index.html` et `frontend/public/manifest.json`.
+
+Elle permet de gerer des recettes et des listes de courses, avec un mode focus pour cuisiner et un espace admin pour maintenir les donnees.
 
 - Frontend : React + Vite
 - Backend : FastAPI
 - Base de donnees : SQLite
 - Infra : Docker Compose + nginx
+
+## Fonctionnalites en place
+
+- Consultation, suggestion, creation, edition, suppression, import et export de recettes
+- Focus mode plein ecran avec progression, timer par etape et historique de cuisine
+- Liste de courses persistante, cochee article par article, avec report des articles manquants
+- Generation de liste depuis plusieurs recettes, portions par recette, bundle optionnel et articles manuels
+- Bundles d'articles recurrents pour completer une liste
+- Catalogue ingredients avec unite par defaut, affichage des quantites, categorie et fusion
+- Stats simples : sessions cuisine, listes terminees, objectif hebdomadaire
+- PWA installable, avec cache Workbox des assets et des details recette consultes
+
+## Etat du dossier wiki
+
+Le dossier `appcook.wiki/` est une copie de travail du contenu de wiki. Il contient son propre dossier `.git` et apparait comme non suivi depuis le depot applicatif principal.
 
 ## Parcours recommande
 

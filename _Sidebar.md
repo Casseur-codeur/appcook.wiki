@@ -5,7 +5,7 @@
 - [Architecture](Architecture.md)
 - [API backend](API.md)
 - [Modele de donnees](Data-Model.md)
-- [Admin et securite](Admin-and-Security.md)
+- [Admin et exploitation](Admin-and-Security.md)
 
 ---
 
